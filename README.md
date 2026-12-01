@@ -105,7 +105,7 @@ La navigation mobile, la recherche, le mode de lecture clair optionnel, la langu
 
 
 ## Verrouillage d'accès
-- L'application est conçue pour être ouverte depuis **SOPP Agents** (https://sopp24.github.io/SOPP-agents/), qui se déverrouille par Face ID / Touch ID puis ouvre l'app avec un jeton dans le fragment d'URL.
+- L'application est conçue pour être ouverte depuis **SOPP Agents** (https://sopp24.github.io/SOPP-agents/), qui se déverrouille par Face ID / Touch ID puis ouvre l'app avec un jeton signé dans le fragment d'URL.
 - Un accès direct à l'adresse du site affiche un écran de verrouillage (script **sopp-gate.js**, chargé en premier dans index.html et offline.html).
 - En développement, localhost / 127.0.0.1 contournent le verrou ; ajouter `?soppgate=force` à l'URL pour le forcer.
 - Un dépôt statique public ne peut pas réellement cacher son code : une vraie protection nécessite un dépôt privé derrière le Worker authentifié (voir SOPP-agents/cloudflare-auth).
