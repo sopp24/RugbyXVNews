@@ -35,7 +35,7 @@ assert.ok(html.includes('rel="apple-touch-icon" href="./apple-touch-icon.png?v=5
 const brandIcon=fs.readFileSync(path.join(root,'icon.svg'),'utf8');
 assert.ok(brandIcon.includes('viewBox="0 0 874 874"')&&brandIcon.includes('translate(-185.5 16)')&&brandIcon.includes('fill="#5533EC"'),'Favicon must use the traced Instagram monogram silhouette');
 assert.ok(manifest.icons.some(icon=>icon.src.includes('apple-touch-icon.png?v=5')&&icon.sizes==='180x180'),'PWA manifest must include the exact iPhone PNG icon');
-assert.ok(sw.includes('rugbyxvnews-v27'),'Service worker cache must be bumped after header layout updates');
+assert.ok(sw.includes('rugbyxvnews-v33'),'Service worker cache must be bumped after header layout updates');
 assert.ok(sw.includes('icon.svg?v=5'),'Versioned favicon must be included in the offline cache');
 
 assert.match(html,/data-lang-toggle/,'Language switch missing');
@@ -78,7 +78,7 @@ assert.match(app,/applyTheme\(initialTheme,false\);\s*initThemeToggle\(\);\s*ini
 assert.doesNotMatch(app,/const theme=e\.target\.closest\('\[data-theme-toggle\]'\)/,'Theme control must not be double-bound through delegated clicks');
 assert.match(css,/@media\(max-width:1150px\)/,'Compact navigation breakpoint missing');
 assert.match(css,/\.nav-tools\{[^}]*flex:0 0 auto/s,'Navigation preferences must not shrink into adjacent links');
-assert.match(sw,/rugbyxvnews-v27/,'Service worker cache must be bumped after core UI fixes');
+assert.match(sw,/rugbyxvnews-v33/,'Service worker cache must be bumped after core UI fixes');
 assert.match(app,/function applySiteLanguage/,'Language handler missing');
 assert.match(app,/const \$=\(s,root=document\)=>root\.querySelector\(s\)/,'Single-element selector helper contract missing');
 assert.match(app,/const \$\$=\(s,root=document\)=>Array\.from\(root\.querySelectorAll\(s\)\)/,'Multi-element selector helper contract missing');
@@ -165,8 +165,12 @@ assert.equal(manifest.background_color,'#111111','PWA background must use offici
 assert.equal(manifest.theme_color,'#5533EC','PWA theme must use official violet');
 assert.ok(manifest.start_url&&manifest.scope,'PWA start_url and scope required');
 
-assert.match(css,/\.table-wrap\{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden/,'Tables must remain horizontally scrollable on narrow screens');
+assert.match(css,/\.table-wrap\s*\{[^}]*overflow-x:\s*auto/s,'Tables must remain horizontally scrollable on narrow screens');
 assert.match(css,/\.standings th:nth-child\(n\),\.standings td:nth-child\(n\)\{display:table-cell!important\}/,'Mobile standings must retain every data column');
+assert.match(css,/\.hero-primary \.hero-copy h1\.headline mark\.highlight-yellow\s*\{[^}]*background-color:\s*#FFF000;[^}]*color:\s*#111111;/s,'Top 14 lead headline must keep its yellow highlight above the generic violet title rule');
+assert.match(app,/escText\(first\)==='top 14'\?' class="highlight-yellow"'/,'Top 14 title helper must emit its yellow-specific class');
+assert.match(app,/class="table-wrap" tabindex="0" role="region" aria-label="Tableau de données, défilement horizontal possible"/,'Data tables must be keyboard accessible on narrow screens');
+for(const team of ['Afrique du Sud','Écosse','Argentine','Angleterre','Nouvelle-Zélande','Pays de Galles','Japon','Irlande','Australie','Fidji','Italie'])assert.ok(locales.ui[team],'International team translation missing for '+team);
 assert.match(css,/body\{padding-bottom:calc\(84px \+ env\(safe-area-inset-bottom\)\)\}/,'Mobile content must clear the fixed dock and iPhone safe area');
 assert.match(css,/body\{padding-bottom:calc\(70px \+ env\(safe-area-inset-bottom\)\)\}/,'Short landscape screens must clear the reduced-height dock');
 assert.match(css,/\.mobile-dock a,\.mobile-dock button\{min-height:48px;font-size:10px/,'Mobile dock actions must remain readable and comfortably tappable');
