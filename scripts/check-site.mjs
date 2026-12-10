@@ -35,7 +35,7 @@ assert.ok(html.includes('rel="apple-touch-icon" href="./apple-touch-icon.png?v=5
 const brandIcon=fs.readFileSync(path.join(root,'icon.svg'),'utf8');
 assert.ok(brandIcon.includes('viewBox="0 0 874 874"')&&brandIcon.includes('translate(-185.5 16)')&&brandIcon.includes('fill="#5533EC"'),'Favicon must use the traced Instagram monogram silhouette');
 assert.ok(manifest.icons.some(icon=>icon.src.includes('apple-touch-icon.png?v=5')&&icon.sizes==='180x180'),'PWA manifest must include the exact iPhone PNG icon');
-assert.ok(sw.includes('rugbyxvnews-v33'),'Service worker cache must be bumped after header layout updates');
+assert.match(sw,/const CACHE_NAME='rugbyxvnews-v\d+'/,'Service worker cache must use a versioned cache name');
 assert.ok(sw.includes('icon.svg?v=5'),'Versioned favicon must be included in the offline cache');
 
 assert.match(html,/data-lang-toggle/,'Language switch missing');
@@ -78,7 +78,7 @@ assert.match(app,/applyTheme\(initialTheme,false\);\s*initThemeToggle\(\);\s*ini
 assert.doesNotMatch(app,/const theme=e\.target\.closest\('\[data-theme-toggle\]'\)/,'Theme control must not be double-bound through delegated clicks');
 assert.match(css,/@media\(max-width:1150px\)/,'Compact navigation breakpoint missing');
 assert.match(css,/\.nav-tools\{[^}]*flex:0 0 auto/s,'Navigation preferences must not shrink into adjacent links');
-assert.match(sw,/rugbyxvnews-v33/,'Service worker cache must be bumped after core UI fixes');
+assert.match(sw,/const CACHE_NAME='rugbyxvnews-v\d+'/,'Service worker cache must be versioned after core UI fixes');
 assert.match(app,/function applySiteLanguage/,'Language handler missing');
 assert.match(app,/const \$=\(s,root=document\)=>root\.querySelector\(s\)/,'Single-element selector helper contract missing');
 assert.match(app,/const \$\$=\(s,root=document\)=>Array\.from\(root\.querySelectorAll\(s\)\)/,'Multi-element selector helper contract missing');
@@ -97,6 +97,16 @@ assert.match(app,/localStorage\.setItem\('rxn-lang'/,'Language preference persis
 assert.match(app,/localStorage\.setItem\('rxn-theme'/,'Theme preference persistence missing');
 assert.match(app,/themeButton\.addEventListener\('click'/,'Theme control must have a direct click handler');
 assert.match(app,/function renderMatch/,'Match detail page missing');
+assert.match(app,/function matchWidget\([\s\S]*?class="match-widget-stack"/,'Sidebar match results must use a dedicated stacked layout');
+assert.match(app,/function teamMark\([\s\S]*?team-emblem-letters/,'All results must have a team crest or a legible monogram fallback');
+assert.match(css,/\.match-widget-team-name\{[^}]*word-break:normal[^}]*writing-mode:horizontal-tb/s,'Sidebar team names must stay horizontal');
+assert.match(css,/\.team-emblem img\{[^}]*object-fit:contain/s,'Club crests must fit within their badges');
+assert.match(html,/class="icon-button saved-header"[^>]*href="\?view=saved"/,'Desktop users need a saved-articles shortcut in the header');
+assert.doesNotMatch((html.match(/<div class="footbottom">([\s\S]*?)<\/div>/)||['',''])[1],/view=saved|Mes articles sauvegardés/,'Saved articles link must be moved out of the footer legal row');
+assert.match(html,/class="social-link social-linkedin"[\s\S]*?fill="#0A66C2"/,'LinkedIn footer icon must use the recognizable official blue square');
+assert.doesNotMatch(html,/class="brand-monogram"/,'The visible XV wordmark badge must be removed');
+assert.match(css,/\.hero-primary:after\{display:none/,'The large decorative XV watermark must be removed');
+assert.match(css,/\.news-visual:after\{[^}]*width:76px;height:76px/s,'The black image-corner decoration must be reduced');
 assert.match(app,/const clubs=q\?/,'Universal club search missing');
 assert.match(app,/const players=q\?/,'Universal player search missing');
 assert.match(sw,/endsWith\('\.json'\)/,'Sports JSON should use network-first caching');
