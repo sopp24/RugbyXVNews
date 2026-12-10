@@ -10,7 +10,6 @@
     "Vidéos & galerie": "Videos & gallery",
     "Le fil rugby": "The rugby feed",
     "À LA UNE": "IN FOCUS",
-    "Le média rugby · À la une": "The rugby media · Featured",
     "Le média rugby · Toute l’année": "The rugby media · All year round",
     "Le rugby.": "Rugby.",
     "Sans détour.": "Straight up.",
@@ -274,7 +273,6 @@
     "La passion du jeu.": "Passion for the game.",
     "L'info, au cœur du terrain.": "News from the heart of the action.",
     "Le média rugby francophone": "The French-language rugby media",
-    "Les dernières infos RugbyXVNews": "The latest RugbyXVNews updates",
     "RUGBY XV NEWS · Le média rugby.": "RUGBY XV NEWS · The rugby media.",
     "Au rugby, la performance se construit dans la précision du geste et la force du collectif.": "In rugby, performance is built on precision and collective strength.",
     "Accès aux calendriers et classements détaillés.": "Access detailed fixtures and standings.",
@@ -405,7 +403,9 @@
     "les champs ci-dessous ne constituent pas des mentions légales finalisées. L’éditeur doit les renseigner et les vérifier.": "the fields below are not finalised legal notices. The publisher must complete and verify them.",
     "Politique à adapter aux outils réellement activés sur le site.": "Policy to adapt to the tools actually enabled on the site.",
     "Saisis un terme pour lancer une recherche.": "Enter a term to start a search.",
-    "Centre du match": "Match centre"
+    "Centre du match": "Match centre",
+    "Toutes les infos RugbyXVNews": "All RugbyXVNews updates",
+    "RugbyXVNews · Actualités": "RugbyXVNews · News"
   },
   "articleTranslations": {
     "top14-lecture-du-jeu": {
