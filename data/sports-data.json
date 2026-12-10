@@ -1,5 +1,5 @@
 {
-  "_about": "Schéma de données éditoriales pour RugbyXVNews. Les tableaux sont volontairement vides : ne pas publier de scores, classements ou effectifs sans source vérifiée.",
+  "_about": "Relevé éditorial des résultats récents, vérifiés le 10 décembre 2026. Chaque compétition indique sa source de résultats. Actualiser ce relevé à chaque nouvelle journée avant publication.",
   "provider": null,
   "sourceUrl": null,
   "updatedAt": null,
@@ -7,11 +7,39 @@
     {
       "id": "top14",
       "name": "Top 14",
-      "season": null,
-      "updatedAt": null,
-      "sourceName": null,
-      "sourceUrl": null,
-      "matches": [],
+      "season": "2026-2027",
+      "updatedAt": "2026-12-10T12:00:00+01:00",
+      "sourceName": "Site officiel Top 14 · LNR",
+      "sourceUrl": "https://top14.lnr.fr/calendrier-et-resultats?season=21642",
+      "matches": [
+        {
+          "home": "RC Toulon",
+          "away": "Union Bordeaux-Bègles",
+          "homeScore": 20,
+          "awayScore": 6,
+          "kickoff": "2026-12-06T20:05:00+01:00",
+          "status": "finished",
+          "round": "Journée 11"
+        },
+        {
+          "home": "Section Paloise",
+          "away": "Stade Français Paris",
+          "homeScore": 45,
+          "awayScore": 9,
+          "kickoff": "2026-12-05T21:00:00+01:00",
+          "status": "finished",
+          "round": "Journée 11"
+        },
+        {
+          "home": "Montpellier Hérault Rugby",
+          "away": "Stade Rochelais",
+          "homeScore": 45,
+          "awayScore": 25,
+          "kickoff": "2026-12-05T16:35:00+01:00",
+          "status": "finished",
+          "round": "Journée 11"
+        }
+      ],
       "standings": [],
       "bannerImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Stade_toulousain_vs_Castres_olympique_-_2012-08-18_-_40.jpg?width=1600",
       "bannerAlt": "Action de jeu entre le Stade toulousain et Castres lors d'un match de Top 14.",
@@ -23,11 +51,39 @@
     {
       "id": "pro-d2",
       "name": "Pro D2",
-      "season": null,
-      "updatedAt": null,
-      "sourceName": null,
-      "sourceUrl": null,
-      "matches": [],
+      "season": "2026-2027",
+      "updatedAt": "2026-12-10T12:00:00+01:00",
+      "sourceName": "Site officiel Pro D2 · LNR",
+      "sourceUrl": "https://prod2.lnr.fr/calendrier-et-resultats/2026-2027",
+      "matches": [
+        {
+          "home": "US Oyonnax",
+          "away": "Grenoble FC",
+          "homeScore": 61,
+          "awayScore": 5,
+          "kickoff": "2026-12-04T20:00:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        },
+        {
+          "home": "Narbonne",
+          "away": "Agen",
+          "homeScore": 21,
+          "awayScore": 46,
+          "kickoff": "2026-12-04T20:00:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        },
+        {
+          "home": "Aurillac",
+          "away": "Angoulême",
+          "homeScore": 51,
+          "awayScore": 17,
+          "kickoff": "2026-12-04T18:30:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        }
+      ],
       "standings": [],
       "bannerImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Vannes-Grenoble_2025_001.jpg?width=1600",
       "bannerAlt": "Match de Pro D2 entre le RC Vannes et le FC Grenoble au Roazhon Park.",
@@ -39,11 +95,39 @@
     {
       "id": "nationale",
       "name": "Nationale",
-      "season": null,
-      "updatedAt": null,
-      "sourceName": null,
-      "sourceUrl": null,
-      "matches": [],
+      "season": "2026-2027",
+      "updatedAt": "2026-12-10T12:00:00+01:00",
+      "sourceName": "FFR · Mon Club House",
+      "sourceUrl": "https://monclubhouse.ffr.fr/nationales/nationale/qualification-50109/72954/calendrier-resultats",
+      "matches": [
+        {
+          "home": "CS Vienne",
+          "away": "US Carcassonnaise",
+          "homeScore": 14,
+          "awayScore": 35,
+          "kickoff": "2026-12-05T18:30:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        },
+        {
+          "home": "Rennes Étudiants Club",
+          "away": "Stade Montois",
+          "homeScore": 13,
+          "awayScore": 20,
+          "kickoff": "2026-12-05T18:00:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        },
+        {
+          "home": "OL Marcquois Rugby",
+          "away": "CA Périgourdin",
+          "homeScore": 21,
+          "awayScore": 15,
+          "kickoff": "2026-12-05T18:00:00+01:00",
+          "status": "finished",
+          "round": "Journée 13"
+        }
+      ],
       "standings": [],
       "bannerImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_union_scrummage.jpg?width=1600",
       "bannerAlt": "Les avants des deux équipes s'affrontent en mêlée.",
@@ -55,11 +139,39 @@
     {
       "id": "international",
       "name": "International",
-      "season": null,
-      "updatedAt": null,
-      "sourceName": null,
-      "sourceUrl": null,
-      "matches": [],
+      "season": "2026-2027",
+      "updatedAt": "2026-12-10T12:00:00+01:00",
+      "sourceName": "RTÉ Sport · Nations Championship",
+      "sourceUrl": "https://www.rte.ie/sport/results/rugby/world-rugby-nations-championship/27310/results/",
+      "matches": [
+        {
+          "home": "France",
+          "away": "Afrique du Sud",
+          "homeScore": 40,
+          "awayScore": 34,
+          "kickoff": "2026-11-29T16:40:00+01:00",
+          "status": "finished",
+          "round": "Finale · Nations Championship"
+        },
+        {
+          "home": "Écosse",
+          "away": "Argentine",
+          "homeScore": 26,
+          "awayScore": 34,
+          "kickoff": "2026-11-29T13:10:00+01:00",
+          "status": "finished",
+          "round": "Finale · Nations Championship"
+        },
+        {
+          "home": "Angleterre",
+          "away": "Nouvelle-Zélande",
+          "homeScore": 8,
+          "awayScore": 26,
+          "kickoff": "2026-11-28T16:40:00+01:00",
+          "status": "finished",
+          "round": "Match de classement · Nations Championship"
+        }
+      ],
       "standings": [],
       "bannerImage": "https://commons.wikimedia.org/wiki/Special:FilePath/2012-11-17_ITA-NZL_Haka.jpg?width=1600",
       "bannerAlt": "Le haka des All Blacks avant une rencontre internationale face à l'Italie.",
@@ -72,5 +184,6 @@
   "clubs": [],
   "players": [],
   "videos": [],
-  "podcasts": []
+  "podcasts": [],
+  "resultsCheckedAt": "2026-12-10T12:00:00+01:00"
 }
