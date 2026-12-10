@@ -1,5 +1,5 @@
 {
-  "_about": "Résultats vérifiés le 10 décembre 2026 à partir des calendriers et feuilles de match officiels LNR (Top 14 et Pro D2), de la FFR (Nationale) et de RTÉ Sport (Nations Championship). La page d’accueil affiche trois résultats sélectionnés par compétition ; les pages Résultats et Calendrier reprennent les rencontres renseignées. Les heures ne sont affichées que lorsqu’elles sont confirmées par la source.",
+  "_about": "Résultats vérifiés le 10 décembre 2026 à partir des calendriers et feuilles de match officiels LNR (Top 14 et Pro D2), de la FFR (Nationale) et de RTÉ Sport (Nations Championship). La page d’accueil affiche trois résultats sélectionnés par compétition ; les pages Résultats et Calendrier reprennent les rencontres renseignées. Les heures ne sont affichées que lorsqu’elles sont confirmées par la source. Les écussons Top 14 proviennent des fiches clubs officielles LNR ; les équipes internationales utilisent leur drapeau national. Les autres équipes disposent d'un monogramme de secours lorsqu'aucun logo confirmé n'est renseigné.",
   "provider": null,
   "sourceUrl": null,
   "updatedAt": null,
@@ -25,7 +25,9 @@
           "bonusSide": "home",
           "bonusType": "offensif",
           "homeOrder": 3,
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11894-toulon-bordeaux-begles"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11894-toulon-bordeaux-begles",
+          "homeLogo": "https://cdn.lnr.fr/club/toulon/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/bordeaux-begles/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "Section Paloise",
@@ -40,7 +42,9 @@
           "bonusSide": "home",
           "bonusType": "offensif",
           "homeOrder": 2,
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11893-pau-paris"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11893-pau-paris",
+          "homeLogo": "https://cdn.lnr.fr/club/pau/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/paris/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "Montpellier Hérault Rugby",
@@ -55,7 +59,9 @@
           "bonusSide": "home",
           "bonusType": "offensif",
           "homeOrder": 1,
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11892-montpellier-la-rochelle"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11892-montpellier-la-rochelle",
+          "homeLogo": "https://cdn.lnr.fr/club/montpellier/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/la-rochelle/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "Stade Toulousain",
@@ -69,7 +75,9 @@
           "awayPosition": 11,
           "bonusSide": "home",
           "bonusType": "offensif",
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11895-toulouse-racing-92"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11895-toulouse-racing-92",
+          "homeLogo": "https://cdn.lnr.fr/club/toulouse/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/racing-92/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "USA Perpignan",
@@ -83,7 +91,9 @@
           "awayPosition": 9,
           "bonusSide": "home",
           "bonusType": "défensif",
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11889-perpignan-clermont"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11889-perpignan-clermont",
+          "homeLogo": "https://cdn.lnr.fr/club/perpignan/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/clermont/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "RC Vannes",
@@ -97,7 +107,9 @@
           "awayPosition": 8,
           "bonusSide": "home",
           "bonusType": "offensif",
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11890-vannes-bayonne"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11890-vannes-bayonne",
+          "homeLogo": "https://cdn.lnr.fr/club/vannes/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/bayonne/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         },
         {
           "home": "Castres Olympique",
@@ -111,7 +123,9 @@
           "awayPosition": 5,
           "bonusSide": "home",
           "bonusType": "défensif",
-          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11891-castres-lyon"
+          "matchSheetUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j11/11891-castres-lyon",
+          "homeLogo": "https://cdn.lnr.fr/club/castres/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23",
+          "awayLogo": "https://cdn.lnr.fr/club/lyon/photo/logo.b109f94ce98fd4e223a3cf1924b215069a77ba23"
         }
       ],
       "standings": [],
@@ -329,7 +343,11 @@
           "kickoff": "2026-11-29",
           "status": "finished",
           "round": "Finale · Nations Championship",
-          "homeOrder": 3
+          "homeOrder": 3,
+          "homeLogo": "https://flagcdn.com/w80/za.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/fr.png",
+          "awayLogoKind": "flag"
         },
         {
           "home": "Écosse",
@@ -339,7 +357,11 @@
           "kickoff": "2026-11-29",
           "status": "finished",
           "round": "Finale · Nations Championship",
-          "homeOrder": 2
+          "homeOrder": 2,
+          "homeLogo": "https://flagcdn.com/w80/gb-sct.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/ar.png",
+          "awayLogoKind": "flag"
         },
         {
           "home": "Angleterre",
@@ -349,7 +371,11 @@
           "kickoff": "2026-11-28",
           "status": "finished",
           "round": "Week-end des finales · Nations Championship",
-          "homeOrder": 1
+          "homeOrder": 1,
+          "homeLogo": "https://flagcdn.com/w80/gb-eng.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/nz.png",
+          "awayLogoKind": "flag"
         },
         {
           "home": "Pays de Galles",
@@ -358,7 +384,11 @@
           "awayScore": 10,
           "kickoff": "2026-11-28",
           "status": "finished",
-          "round": "Week-end des finales · Nations Championship"
+          "round": "Week-end des finales · Nations Championship",
+          "homeLogo": "https://flagcdn.com/w80/gb-wls.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/jp.png",
+          "awayLogoKind": "flag"
         },
         {
           "home": "Irlande",
@@ -367,7 +397,11 @@
           "awayScore": 14,
           "kickoff": "2026-11-27",
           "status": "finished",
-          "round": "Week-end des finales · Nations Championship"
+          "round": "Week-end des finales · Nations Championship",
+          "homeLogo": "https://flagcdn.com/w80/ie.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/au.png",
+          "awayLogoKind": "flag"
         },
         {
           "home": "Fidji",
@@ -376,7 +410,11 @@
           "awayScore": 23,
           "kickoff": "2026-11-27",
           "status": "finished",
-          "round": "Week-end des finales · Nations Championship"
+          "round": "Week-end des finales · Nations Championship",
+          "homeLogo": "https://flagcdn.com/w80/fj.png",
+          "homeLogoKind": "flag",
+          "awayLogo": "https://flagcdn.com/w80/it.png",
+          "awayLogoKind": "flag"
         }
       ],
       "standings": [],
