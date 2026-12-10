@@ -81,8 +81,8 @@
     "Essaie avec un autre mot-clé ou explore les rubriques.": "Try another keyword or browse the sections.",
     "Modifie les filtres ou essaie une autre recherche.": "Change the filters or try another search.",
     "Retrouve un article, une compétition ou un sujet.": "Find an article, competition or topic.",
-    "Mes favoris": "My saved stories",
-    "Mes articles sauvegardés": "Saved stories",
+    "Mes favoris": "Saved articles",
+    "Mes articles sauvegardés": "Saved articles",
     "Retrouve les articles que tu as enregistrés sur cet appareil.": "Find the stories you saved on this device.",
     "Aucun article enregistré": "No saved stories yet",
     "Utilise l’étoile sur un article pour le retrouver ici.": "Tap the star on an article to save it here.",
@@ -450,7 +450,8 @@
     "Italie": "Italy",
     "Week-end des finales · Nations Championship": "Finals Weekend · Nations Championship",
     "J11": "Round 11",
-    "J13": "Round 13"
+    "J13": "Round 13",
+    "Voir les résultats ↗": "See results ↗"
   },
   "articleTranslations": {
     "top14-lecture-du-jeu": {
