@@ -188,7 +188,7 @@ function renderCompetition(){
 }
 function renderLive(){
  document.title='Live & résultats — RugbyXVNews';
- const matches=currentMatches();
+ const matches=currentMatches().sort((a,b)=>Date.parse(b.kickoff||0)-Date.parse(a.kickoff||0));
  const live=matches.filter(matchIsLive),finished=matches.filter(m=>m.status==='finished'),upcoming=matches.filter(m=>m.status==='scheduled'||m.status==='upcoming');
  let currentTab=params.get('tab')||'live';
  if(!['live','finished','upcoming','standings'].includes(currentTab))currentTab='live';
