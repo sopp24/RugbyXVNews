@@ -101,7 +101,7 @@ assert.match(app,/function matchWidget\([\s\S]*?class="match-widget-stack"/,'Sid
 assert.match(app,/function teamMark\([\s\S]*?team-emblem-letters/,'All results must have a team crest or a legible monogram fallback');
 assert.match(css,/\.match-widget-team-name\{[^}]*word-break:normal[^}]*writing-mode:horizontal-tb/s,'Sidebar team names must stay horizontal');
 assert.match(css,/\.team-emblem img\{[^}]*object-fit:contain/s,'Club crests must fit within their badges');
-assert.match(html,/class="icon-button saved-header"[^>]*href="\?view=saved"/,'Desktop users need a saved-articles shortcut in the header');
+assert.match(html,/class="icon-button saved-header"[^>]*href="\?view=saved"[\s\S]*?class="saved-header-label">Mes articles sauvegardés/,'Desktop users need a visible saved-articles shortcut in the header');
 assert.doesNotMatch((html.match(/<div class="footbottom">([\s\S]*?)<\/div>/)||['',''])[1],/view=saved|Mes articles sauvegardés/,'Saved articles link must be moved out of the footer legal row');
 assert.match(html,/class="social-link social-linkedin"[\s\S]*?fill="#0A66C2"/,'LinkedIn footer icon must use the recognizable official blue square');
 assert.doesNotMatch(html,/class="brand-monogram"/,'The visible XV wordmark badge must be removed');
