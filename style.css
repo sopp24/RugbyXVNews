@@ -217,6 +217,10 @@ p{margin-bottom:1em}
 .media-card:hover{background:var(--rxn-violet-deep)}
 /* Pages de rubrique */
 .pageintro{position:relative;isolation:isolate;overflow:hidden;background:var(--rxn-violet);padding:34px 0 42px;color:#fff}
+.pageintro:not(.pageintro-compact){background:#211743}
+.pageintro:not(.pageintro-compact)::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(19,12,43,.93) 0%,rgba(31,19,66,.76) 58%,rgba(31,19,66,.40) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Stadium_Toulouse.jpg?width=1600") center 48%/cover no-repeat}
+.pageintro .pageintro-credit{margin:12px 0 0;color:#e5e0f6;font-size:9px;line-height:1.5}
+.pageintro .pageintro-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .pageintro:after{content:"";position:absolute;z-index:-1;width:85%;height:240%;right:-24%;top:28%;border-radius:50%;background:var(--rxn-black);transform:rotate(-15deg)}
 .pageintro .wrap{position:relative;z-index:1}
 .pageintro .crumb{color:#e4deff}
@@ -229,6 +233,12 @@ p{margin-bottom:1em}
 .pageintro-compact:after{display:none}
 .pageintro-compact .crumb{margin:0}
 .competition-banner{position:relative;isolation:isolate;overflow:hidden;padding:30px;background:var(--rxn-violet);color:#fff}
+.competition-banner.has-image{display:flex;align-items:flex-end;min-height:245px;background:#19142a}
+.competition-banner-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.86}
+.competition-banner.has-image:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(16,12,29,.88) 0%,rgba(16,12,29,.52) 64%,rgba(16,12,29,.24) 100%)}
+.competition-banner-copy{position:relative;z-index:2;max-width:760px}
+.competition-banner-credit{margin:11px 0 0;color:#eee;font-size:9px;line-height:1.45}
+.competition-banner-credit a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .competition-banner:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-100px;bottom:-200px;border:35px solid var(--rxn-black);border-radius:50%}
 .competition-banner .kicker{color:#fff}
 .competition-banner h2{margin:9px 0 5px;font-size:clamp(34px,5vw,58px);line-height:.9}
@@ -313,6 +323,7 @@ p{margin-bottom:1em}
 .article-cover:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70%;height:100%;border:30px solid var(--rxn-black);border-radius:50%}
 .article-cover .visual-label{font-size:clamp(23px,4vw,42px)}
 .image-caption{margin:8px 0 22px;color:#999;text-align:right;font-size:10px}
+.image-caption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .article-body{max-width:790px;font-size:var(--fs-body);line-height:1.75;color:#eee}
 .article-body>p:first-child{font-size:1.08em;font-weight:600}
 .article-body h2{margin:35px 0 13px;padding-bottom:9px;border-bottom:1px solid #444;font-size:clamp(24px,3vw,34px);line-height:1}
