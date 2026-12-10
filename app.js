@@ -94,6 +94,26 @@ function currentMatches(){
 function matchIsLive(m){
  return m.status==='live'&&validUpdatedAt(m.updatedAt||m.sourceUpdatedAt)&&(Date.now()-Date.parse(m.updatedAt||m.sourceUpdatedAt)<=10*60*1000);
 }
+const TEAM_MARKS={
+ 'rc toulon':'RCT','union bordeaux-bègles':'UBB','section paloise':'SP','stade français paris':'SFP',
+ 'montpellier hérault rugby':'MHR','stade rochelais':'SR','stade toulousain':'ST','racing 92':'R92',
+ 'usa perpignan':'USAP','asm clermont':'ASM','rc vannes':'RCV','aviron bayonnais':'AB',
+ 'castres olympique':'CO','lou rugby':'LOU','rc narbonnais':'RCN','su agen':'SUA',
+ 'oyonnax rugby':'OYO','fc grenoble rugby':'FCG','uson nevers':'USON','us dax':'DAX',
+ 'nissa rugby':'NR','colomiers rugby':'CR','stade aurillacois':'SA','soyaux-angoulême xv':'SAXV',
+ 'us montauban':'USM','valence romans':'VRDR','as béziers hérault':'ASBH','ca brive':'CAB',
+ 'biarritz olympique pb':'BO','provence rugby':'PR','cs vienne rugby':'CVR','us carcassonnaise':'USC',
+ 'rennes étudiants club':'REC','stade montois':'SMR','ol marcquois rugby':'OMR','ca périgourdin':'CAP',
+ 'us bressane':'USB','rugby club de suresnes - hauts-de-seine':'RCS','rugby club massy essonne':'RCME',
+ 'stade olympique chambérien rugby savoie mont-blanc':'SOC'
+};
+function teamMark(name,logo,kind='crest'){
+ const key=String(name||'').trim().toLocaleLowerCase('fr-FR');
+ const words=String(name||'').trim().split(/[\s-]+/).filter(Boolean);
+ const initials=TEAM_MARKS[key]||(words.slice(0,3).map(w=>w.replace(/[^\p{L}\p{N}]/gu,'').slice(0,1)).join('').toUpperCase()||'RX');
+ const image=safeHttpUrl(logo);
+ return '<span class="team-emblem'+(kind==='flag'?' is-flag':'')+'" aria-hidden="true"><span class="team-emblem-letters">'+esc(initials)+'</span>'+(image?'<img src="'+esc(image)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</span>';
+}
 function renderScoreCard(m){
  const live=matchIsLive(m),state=m.status==='live'?(live?'EN DIRECT':'DIRECT NON ACTUALISÉ'):m.status==='finished'?'TERMINÉ':m.status==='postponed'?'REPORTÉ':'À VENIR';
  const hasTime=typeof m.kickoff==='string'&&/T\d{2}:\d{2}/.test(m.kickoff);
@@ -108,14 +128,22 @@ function renderScoreCard(m){
  const sheet=safeHttpUrl(m.matchSheetUrl);
  const source=safeHttpUrl(m.sourceUrl);
  const detail=sheet?'<a class="text-link" href="'+esc(sheet)+'" target="_blank" rel="noopener noreferrer">Feuille de match ↗</a>':source?'<a class="text-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Résultats officiels ↗</a>':'';
- return '<article class="score-card"><div class="score-card-head"><span>'+esc(m.competition||'Rugby')+'</span><span class="'+(live?'pill live':'pill')+'">'+state+'</span></div><div class="score-teams"><div class="score-team"><span>'+esc(m.home||'Équipe à confirmer')+'</span>'+homeRank+'</div><div class="score-num" aria-label="'+esc(scoreLabel)+'">'+scoreMarkup(m.homeScore,m.awayScore)+'</div><div class="score-team"><span>'+esc(m.away||'Équipe à confirmer')+'</span>'+awayRank+'</div></div><div class="score-status">'+esc(m.round||'')+' '+(m.round?'· ':'')+esc(date)+(m.venue?' · '+esc(m.venue):'')+'</div>'+bonus+((m.sourceName||source)?'<div class="feed-meta">'+(m.sourceName?'<span>Source : '+esc(m.sourceName)+'</span>':'')+(source?' <a class="text-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Vérifier ↗</a>':'')+'</div>':'')+(detail?'<div class="score-detail-link">'+detail+'</div>':'')+'</article>';
+ return '<article class="score-card"><div class="score-card-head"><span>'+esc(m.competition||'Rugby')+'</span><span class="'+(live?'pill live':'pill')+'">'+state+'</span></div><div class="score-teams"><div class="score-team score-team-home"><div class="score-team-row">'+teamMark(m.home,m.homeLogo,m.homeLogoKind)+'<span class="score-team-name">'+esc(m.home||'Équipe à confirmer')+'</span></div>'+homeRank+'</div><div class="score-num" aria-label="'+esc(scoreLabel)+'">'+scoreMarkup(m.homeScore,m.awayScore)+'</div><div class="score-team score-team-away"><div class="score-team-row">'+teamMark(m.away,m.awayLogo,m.awayLogoKind)+'<span class="score-team-name">'+esc(m.away||'Équipe à confirmer')+'</span></div>'+awayRank+'</div></div><div class="score-status">'+esc(m.round||'')+' '+(m.round?'· ':'')+esc(date)+(m.venue?' · '+esc(m.venue):'')+'</div>'+bonus+((m.sourceName||source)?'<div class="feed-meta">'+(m.sourceName?'<span>Source : '+esc(m.sourceName)+'</span>':'')+(source?' <a class="text-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">Vérifier ↗</a>':'')+'</div>':'')+(detail?'<div class="score-detail-link">'+detail+'</div>':'')+'</article>';
 }
 function matchWidget(limit=2){
  const all=currentMatches();
  const byNewest=(a,b)=>Date.parse(b.kickoff||0)-Date.parse(a.kickoff||0);
  const matches=all.filter(matchIsLive).sort(byNewest).concat(all.filter(m=>!matchIsLive(m)&&m.status==='finished').sort(byNewest)).slice(0,limit);
- if(!matches.length)return emptyState('Le direct arrive','Le centre de match est prêt. Les scores s’afficheront dès qu’une source sportive fiable et autorisée sera renseignée dans data/sports-data.json.','<a class="text-link" href="?view=live">Ouvrir le centre de match ↗</a>');
- return '<div class="score-grid">'+matches.map(renderScoreCard).join('')+'</div>';
+ if(!matches.length)return emptyState('Aucun résultat récent','Les derniers scores vérifiés seront affichés ici dès leur publication.','<a class="text-link" href="?view=live&tab=finished">Voir les résultats ↗</a>');
+ const cards=matches.map(m=>{
+  const live=matchIsLive(m),state=live?'EN DIRECT':m.status==='finished'?'TERMINÉ':'À VENIR';
+  const hasTime=typeof m.kickoff==='string'&&/T\d{2}:\d{2}/.test(m.kickoff);
+  const date=m.kickoff?formatDate(m.kickoff,hasTime?{dateStyle:'medium',timeStyle:'short'}:{dateStyle:'medium'}):'Date à confirmer';
+  const source=safeHttpUrl(m.matchSheetUrl)||safeHttpUrl(m.sourceUrl);
+  const link=source?'<a class="match-widget-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+(m.matchSheetUrl?'Feuille de match ↗':'Source officielle ↗')+'</a>':'';
+  return '<article class="match-widget-card"><div class="match-widget-head"><strong>'+esc(m.competition||'Rugby')+'</strong><span class="match-widget-state'+(live?' is-live':'')+'">'+state+'</span></div><div class="match-widget-teams"><div class="match-widget-team">'+teamMark(m.home,m.homeLogo,m.homeLogoKind)+'<span class="match-widget-team-name">'+esc(m.home||'Équipe à confirmer')+'</span><strong class="match-widget-team-score">'+(Number.isFinite(Number(m.homeScore))?esc(m.homeScore):'—')+'</strong></div><div class="match-widget-team">'+teamMark(m.away,m.awayLogo,m.awayLogoKind)+'<span class="match-widget-team-name">'+esc(m.away||'Équipe à confirmer')+'</span><strong class="match-widget-team-score">'+(Number.isFinite(Number(m.awayScore))?esc(m.awayScore):'—')+'</strong></div></div><div class="match-widget-meta"><span>'+esc(m.round||'')+(m.round?' · ':'')+esc(date)+'</span>'+link+'</div></article>';
+ }).join('');
+ return '<div class="match-widget-stack">'+cards+'</div>';
 }
 function renderCompetitionCards(){
  return '<div class="comp-strip">'+COMPETITIONS.map(c=>'<article class="comp-card"><span class="kicker">Compétition</span><span class="comp-name">'+esc(c.name)+'</span><p>'+esc(c.description)+'</p><a href="'+compHref(c.id)+'">Explorer la rubrique ↗</a></article>').join('')+'</div>';
@@ -148,7 +176,7 @@ function renderLatestResults(){
    const bonusType=m.bonusType==='offensif'?'offensif':m.bonusType==='défensif'?'défensif':'';
    const bonus=bonusTeam&&bonusType?'<span class="latest-result-bonus">Bonus '+bonusType+' · '+esc(bonusTeam)+'</span>':'';
    const sheet=safeHttpUrl(m.matchSheetUrl);
-   return '<article class="latest-result"><div class="latest-result-meta"><time datetime="'+esc(m.kickoff||'')+'">'+esc(date)+'</time><span>'+esc(m.round||'')+'</span></div><div class="latest-result-scoreline"><span class="latest-result-home">'+esc(m.home||'Équipe à confirmer')+'</span><strong aria-label="'+esc(String(m.home)+' '+m.homeScore+', '+String(m.away)+' '+m.awayScore)+'">'+esc(m.homeScore)+'<i>–</i>'+esc(m.awayScore)+'</strong><span class="latest-result-away">'+esc(m.away||'Équipe à confirmer')+'</span></div>'+ranks+bonus+(sheet?'<a class="latest-result-sheet" href="'+esc(sheet)+'" target="_blank" rel="noopener noreferrer">Feuille de match ↗</a>':'')+'</article>';
+   return '<article class="latest-result"><div class="latest-result-meta"><time datetime="'+esc(m.kickoff||'')+'">'+esc(date)+'</time><span>'+esc(m.round||'')+'</span></div><div class="latest-result-scoreline"><span class="latest-result-home">'+teamMark(m.home,m.homeLogo,m.homeLogoKind)+'<span class="latest-result-team-name">'+esc(m.home||'Équipe à confirmer')+'</span></span><strong aria-label="'+esc(String(m.home)+' '+m.homeScore+', '+String(m.away)+' '+m.awayScore)+'">'+esc(m.homeScore)+'<i>–</i>'+esc(m.awayScore)+'</strong><span class="latest-result-away">'+teamMark(m.away,m.awayLogo,m.awayLogoKind)+'<span class="latest-result-team-name">'+esc(m.away||'Équipe à confirmer')+'</span></span></div>'+ranks+bonus+(sheet?'<a class="latest-result-sheet" href="'+esc(sheet)+'" target="_blank" rel="noopener noreferrer">Feuille de match ↗</a>':'')+'</article>';
   }).join('');
   const source=safeHttpUrl(c.sourceUrl);
   return '<article class="latest-results-card"><header class="latest-results-card-head"><span class="kicker">'+esc(c.name)+'</span>'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" aria-label="Voir plus de résultats : '+esc(c.name)+'">Voir plus ↗</a>':'')+'</header><div class="latest-results-list">'+rows+'</div>'+(source?'<p class="latest-results-source">Source : <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(c.sourceName||'Résultats de la compétition')+'</a></p>':'')+'</article>';
