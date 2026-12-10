@@ -22,7 +22,13 @@ sports-data.json contient :
 - competitions : tableau d'objets avec id, name, season, updatedAt, sourceName, sourceUrl, matches et standings.
 - clubs, players, videos et podcasts : tableaux de fiches.
 
-Un match peut utiliser les statuts scheduled, upcoming, live, finished ou postponed. Pour un match live, fournir un updatedAt récent. Le front-end n'affiche plus « EN DIRECT » au-delà de dix minutes depuis la dernière mise à jour connue. Les scores doivent être des nombres ; null signifie qu'aucun score n'est publié. Un match peut aussi contenir des tableaux facultatifs stats (label, home, away), events (minute, description) et lineups (home, away) pour alimenter la fiche détaillée.
+Un match peut utiliser les statuts scheduled, upcoming, live, finished ou postponed. Pour un match live, fournir un updatedAt récent. Le front-end n'affiche plus « EN DIRECT » au-delà de dix minutes depuis la dernière mise à jour connue. Les scores doivent être des nombres ; null signifie qu'aucun score n'est publié.
+
+Pour enrichir un résultat terminé, les champs facultatifs suivants sont disponibles : `homePosition` et `awayPosition` (rang au classement au moment de la rencontre), `bonusSide` (`home` ou `away`), `bonusType` (`offensif` ou `défensif`), `matchSheetUrl` (lien vers la feuille de match officielle), `homeOrder` (ordre de sélection du résumé d'accueil). Les champs de source au niveau compétition (`sourceName`, `sourceUrl`, `updatedAt`) sont utilisés en repli par les cartes de match. Ne renseigner les rangs, bonus, horaires et feuilles de match qu'après vérification auprès de la compétition ou de la fédération.
+
+Un match peut aussi contenir des tableaux facultatifs stats (label, home, away), events (minute, description) et lineups (home, away) pour alimenter la fiche détaillée.
+
+Le relevé statique actuel est daté par `resultsCheckedAt`. Ce champ indique quand les résultats ont été vérifiés, pas une heure de synchronisation automatique. Lors de chaque nouvelle journée, vérifier les résultats et les informations associées, puis remplacer le relevé et actualiser cette date.
 
 ## Exemple de match
 ```json
