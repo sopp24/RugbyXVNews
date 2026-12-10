@@ -63,7 +63,7 @@
     "À venir": "Upcoming",
     "Aucun direct disponible": "No live matches available",
     "Aucun résultat publié": "No results published",
-    "Aucune rencontre programmée": "No fixtures scheduled",
+    "Aucune rencontre programmée": "No matches scheduled",
     "Aucun résultat": "No results",
     "Le centre de match est opérationnel côté interface. Il affichera les informations lorsque le fichier de données sera alimenté par une source vérifiée.": "The match centre interface is ready. Information will appear when the data file is populated from a verified source.",
     "Les scores seront affichés dès que la source sera connectée.": "Scores will appear once a data source is connected.",
@@ -424,7 +424,18 @@
     "Résultats officiels ↗": "Official results ↗",
     "Vérifier ↗": "Check ↗",
     "Finale · Nations Championship": "Final · Nations Championship",
-    "Finals Weekend · Nations Championship": "Finals Weekend · Nations Championship"
+    "Finals Weekend · Nations Championship": "Finals Weekend · Nations Championship",
+    "Les dernières rencontres terminées et leurs sources officielles sont affichées ci-dessous.": "The latest completed matches and their official sources are shown below.",
+    "Résultats non publiés": "No results published",
+    "Aucun score vérifié n’est encore disponible pour cette compétition.": "No verified score is available for this competition yet.",
+    "Aucun match en direct pour le moment": "No live match at the moment",
+    "Consulte les derniers résultats publiés pendant la prochaine rencontre.": "Check the latest published results while you wait for the next match.",
+    "Voir les derniers résultats ↗": "See the latest results ↗",
+    "Les derniers scores vérifiés apparaîtront ici dès leur publication.": "The latest verified scores will appear here as soon as they are published.",
+    "Les prochaines affiches seront ajoutées dès que le calendrier sera confirmé.": "Upcoming fixtures will be added once the schedule is confirmed.",
+    "Classements indisponibles": "Standings unavailable",
+    "Les classements officiels ne sont pas encore reliés à cette rubrique.": "Official standings are not yet connected to this section.",
+    "Version de prévisualisation : les articles et illustrations sont des exemples. Les scores affichés sont des relevés datés et sourcés ; les mises à jour automatiques et les classements restent à connecter.": "Preview version: articles and illustrations are examples. Displayed scores are dated and sourced snapshots; automatic updates and standings are still to be connected."
   },
   "articleTranslations": {
     "top14-lecture-du-jeu": {
