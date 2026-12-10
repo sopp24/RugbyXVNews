@@ -105,6 +105,8 @@ assert.match(html,/class="icon-button saved-header"[^>]*href="\?view=saved"[\s\S
 assert.doesNotMatch((html.match(/<div class="footbottom">([\s\S]*?)<\/div>/)||['',''])[1],/view=saved|Mes articles sauvegardés/,'Saved articles link must be moved out of the footer legal row');
 assert.match(html,/class="social-link social-linkedin"[\s\S]*?fill="#0A66C2"/,'LinkedIn footer icon must use the recognizable official blue square');
 assert.doesNotMatch(html,/class="brand-monogram"/,'The visible XV wordmark badge must be removed');
+assert.match(html,/class="brand-rugby">RUGBY<\/span><img class="brand-logo"[\s\S]*?<span class="brand-news">NEWS<\/span>/,'Desktop masthead wordmark must read RUGBY, logo, NEWS');
+assert.match(css,/@media\(max-width:820px\)\{[\s\S]*?\.brand-logo\{order:-1\}[\s\S]*?\.nav ul\{flex-direction:column;flex-wrap:nowrap;overflow-x:hidden/s,'Mobile header keeps its compact logo-first layout and navigation menu remains a vertical dropdown');
 assert.match(css,/\.hero-primary:after\{display:none/,'The large decorative XV watermark must be removed');
 assert.match(css,/\.news-visual:after\{[^}]*width:76px;height:76px/s,'The black image-corner decoration must be reduced');
 assert.match(app,/const clubs=q\?/,'Universal club search missing');
