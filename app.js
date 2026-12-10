@@ -102,7 +102,9 @@ function renderScoreCard(m){
  return '<article class="score-card"><div class="score-card-head"><span>'+esc(m.competition||'Rugby')+'</span><span class="'+(live?'pill live':'pill')+'">'+state+'</span></div><div class="score-teams"><div class="score-team">'+esc(m.home||'Équipe à confirmer')+'</div><div class="score-num" aria-label="'+esc(scoreLabel)+'">'+scoreMarkup(m.homeScore,m.awayScore)+'</div><div class="score-team">'+esc(m.away||'Équipe à confirmer')+'</div></div><div class="score-status">'+esc(m.round||'')+' '+(m.round?'· ':'')+esc(date)+(m.venue?' · '+esc(m.venue):'')+(m.updatedAt||m.sourceUpdatedAt?' · '+esc(freshness(m.updatedAt||m.sourceUpdatedAt)):'')+'</div>'+((m.sourceName||m.sourceUrl)?'<div class="feed-meta">'+(m.sourceName?'<span>Source : '+esc(m.sourceName)+'</span>':'')+(safeHttpUrl(m.sourceUrl)?' <a class="text-link" href="'+esc(safeHttpUrl(m.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Vérifier ↗</a>':'')+'</div>':'')+(m.id?'<div class="score-detail-link"><a class="text-link" href="?view=match&id='+encodeURIComponent(m.id)+'&comp='+encodeURIComponent(m.competitionId||'')+'">Fiche du match ↗</a></div>':'')+'</article>';
 }
 function matchWidget(limit=2){
- const matches=currentMatches().filter(m=>matchIsLive(m)).concat(currentMatches().filter(m=>!matchIsLive(m)&&m.status==='finished')).slice(0,limit);
+ const all=currentMatches();
+ const byNewest=(a,b)=>Date.parse(b.kickoff||0)-Date.parse(a.kickoff||0);
+ const matches=all.filter(matchIsLive).sort(byNewest).concat(all.filter(m=>!matchIsLive(m)&&m.status==='finished').sort(byNewest)).slice(0,limit);
  if(!matches.length)return emptyState('Le direct arrive','Le centre de match est prêt. Les scores s’afficheront dès qu’une source sportive fiable et autorisée sera renseignée dans data/sports-data.json.','<a class="text-link" href="?view=live">Ouvrir le centre de match ↗</a>');
  return '<div class="score-grid">'+matches.map(renderScoreCard).join('')+'</div>';
 }
@@ -121,12 +123,24 @@ function renderFixtures(c){
  if(!matches.length)return emptyState('Calendrier non connecté','Les journées et horaires seront ajoutés dès qu’un flux officiel ou une saisie éditoriale sera relié à la rubrique.');
  return '<div class="score-grid">'+matches.slice().sort((a,b)=>Date.parse(a.kickoff||0)-Date.parse(b.kickoff||0)).map(m=>renderScoreCard({...m,competition:c.name,sourceUpdatedAt:m.updatedAt||c.updatedAt||SPORTS.updatedAt,sourceName:m.sourceName||c.sourceName||SPORTS.provider,sourceUrl:m.sourceUrl||c.sourceUrl||SPORTS.sourceUrl})).join('')+'</div>';
 }
+function renderLatestResults(){
+ const competitions=(SPORTS.competitions||[]).filter(c=>Array.isArray(c.matches)&&c.matches.some(m=>m.status==='finished'&&Number.isFinite(Number(m.homeScore))&&Number.isFinite(Number(m.awayScore))));
+ if(!competitions.length)return '';
+ const checkedAt=SPORTS.resultsCheckedAt?formatDate(SPORTS.resultsCheckedAt,{dateStyle:'long'}):'';
+ const cards=competitions.map(c=>{
+  const matches=c.matches.filter(m=>m.status==='finished'&&Number.isFinite(Number(m.homeScore))&&Number.isFinite(Number(m.awayScore))).slice().sort((a,b)=>Date.parse(b.kickoff||0)-Date.parse(a.kickoff||0)).slice(0,3);
+  const rows=matches.map(m=>'<article class="latest-result"><time datetime="'+esc(m.kickoff||'')+'">'+esc(m.kickoff?formatDate(m.kickoff,{dateStyle:'medium'}):'Date non renseignée')+'</time><div class="latest-result-scoreline"><span class="latest-result-home">'+esc(m.home||'Équipe à confirmer')+'</span><strong aria-label="'+esc(String(m.home)+' '+m.homeScore+', '+String(m.away)+' '+m.awayScore)+'">'+esc(m.homeScore)+'<i>–</i>'+esc(m.awayScore)+'</strong><span class="latest-result-away">'+esc(m.away||'Équipe à confirmer')+'</span></div></article>').join('');
+  const source=safeHttpUrl(c.sourceUrl);
+  return '<article class="latest-results-card"><header class="latest-results-card-head"><span class="kicker">'+esc(c.name)+'</span>'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" aria-label="Voir plus de résultats : '+esc(c.name)+'">Voir plus ↗</a>':'')+'</header><div class="latest-results-list">'+rows+'</div>'+(source?'<p class="latest-results-source">Source : <a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(c.sourceName||'Résultats de la compétition')+'</a></p>':'')+'</article>';
+ }).join('');
+ return '<section class="latest-results"><div class="section-head"><div><h2>Les derniers résultats</h2><p>Top 14, Pro D2, Nationale et matchs internationaux.'+(checkedAt?' · Vérifiés le '+esc(checkedAt):'')+'</p></div><a class="more-link" href="?view=live&tab=finished">Tous les résultats ↗</a></div><div class="latest-results-grid">'+cards+'</div></section>';
+}
 function renderHome(){
  document.title='RugbyXVNews — Le rugby, sans détour';
  const lead=ARTICLES[0],secondary=ARTICLES.slice(1,3),latest=ARTICLES.slice(3,8);
  const live=currentMatches().filter(matchIsLive);
  main.innerHTML='<div class="wrap">'+
- '<section class="hero-grid" aria-label="À la une"><article class="hero-primary">'+visual(lead.tone,lead.category,'hero-media',lead.image,lead.imageAlt)+'<div class="hero-copy"><span class="kicker">RugbyXVNews · Actualités</span>'+articleTags(lead)+'<h1 class="headline">'+headline(lead.title)+'</h1><p>'+esc(lead.excerpt)+'</p><div class="card-actions"><a class="btn" href="'+articleHref(lead)+'">Lire le dossier <span>↗</span></a>'+saveButton(lead)+'</div></div></article><div class="hero-side">'+secondary.map(a=>'<article class="hero-secondary'+(safeHttpUrl(a.image)?' has-image':'')+'">'+visual(a.tone,a.category,'hero-secondary-media',a.image,a.imageAlt)+'<span class="kicker">'+esc(a.category)+'</span><h2><a href="'+articleHref(a)+'">'+headline(a.title)+'</a></h2><p>'+esc(a.excerpt)+'</p><a class="text-link" href="'+articleHref(a)+'">Lire ↗</a>'+(safeHttpUrl(a.imageSourceUrl)&&safeHttpUrl(a.imageLicenseUrl)?'<small class="hero-secondary-credit">Photo : <a href="'+esc(safeHttpUrl(a.imageSourceUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageCredit||'Wikimedia Commons')+'</a> · <a href="'+esc(safeHttpUrl(a.imageLicenseUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageLicense||'Licence')+'</a></small>':'')+'</article>').join('')+'</div></section>'+
+ '<section class="hero-grid" aria-label="À la une"><article class="hero-primary">'+visual(lead.tone,lead.category,'hero-media',lead.image,lead.imageAlt)+'<div class="hero-copy"><span class="kicker">À LA UNE</span>'+articleTags(lead)+'<h1 class="headline">'+headline(lead.title)+'</h1><p>'+esc(lead.excerpt)+'</p><div class="card-actions"><a class="btn" href="'+articleHref(lead)+'">Lire le dossier <span>↗</span></a>'+saveButton(lead)+'</div></div></article><div class="hero-side">'+secondary.map(a=>'<article class="hero-secondary'+(safeHttpUrl(a.image)?' has-image':'')+'">'+visual(a.tone,a.category,'hero-secondary-media',a.image,a.imageAlt)+'<span class="kicker">'+esc(a.category)+'</span><h2><a href="'+articleHref(a)+'">'+headline(a.title)+'</a></h2><p>'+esc(a.excerpt)+'</p><a class="text-link" href="'+articleHref(a)+'">Lire ↗</a>'+(safeHttpUrl(a.imageSourceUrl)&&safeHttpUrl(a.imageLicenseUrl)?'<small class="hero-secondary-credit">Photo : <a href="'+esc(safeHttpUrl(a.imageSourceUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageCredit||'Wikimedia Commons')+'</a> · <a href="'+esc(safeHttpUrl(a.imageLicenseUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageLicense||'Licence')+'</a></small>':'')+'</article>').join('')+'</div></section>'+renderLatestResults()+
  '<section class="feed-layout"><div>'+sectionHead('Les dernières actualités','Le fil éditorial RugbyXVNews','?view=news','Toutes les actus')+'<div class="card-grid">'+latest.slice(0,3).map(card).join('')+'</div><div class="feed-list feed-list--home">'+ARTICLES.slice(1,4).map(feedItem).join('')+'</div><div class="home-feed-action"><a class="btn dark" href="?view=news">Toute l’actualité <span>↗</span></a></div></div><aside class="sidebar-stack"><section class="widget"><span class="kicker">Centre de match</span><h2>En direct & résultats</h2>'+(live.length?'<p>'+live.length+' rencontre(s) signalée(s) en direct.</p>':'<p>Les scores seront affichés dès que la source sera connectée.</p>')+matchWidget(2)+'<p class="widget-action"><a class="text-link" href="?view=live">Ouvrir le centre de match ↗</a></p></section><section class="widget-dark"><span class="kicker">Le média rugby</span><h2>Les compétitions à suivre</h2><p>Retrouve les rubriques, les analyses et les prochains rendez-vous.</p><a class="btn" href="?view=live">Calendriers & classements ↗</a></section><section class="widget"><span class="kicker">À retrouver</span><h2>Les dossiers du moment</h2>'+ARTICLES.slice(0,4).map(a=>'<div class="widget-line"><a class="widget-line-image" href="'+articleHref(a)+'">'+visual(a.tone,a.category,'widget-line-visual',a.image,a.imageAlt)+'</a><div class="widget-line-copy"><b><a href="'+articleHref(a)+'">'+esc(a.title)+'</a></b><span>'+esc(a.category)+'</span>'+(safeHttpUrl(a.imageSourceUrl)&&safeHttpUrl(a.imageLicenseUrl)?'<small>Photo : <a href="'+esc(safeHttpUrl(a.imageSourceUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageCredit||'Wikimedia Commons')+'</a> · <a href="'+esc(safeHttpUrl(a.imageLicenseUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(a.imageLicense||'Licence')+'</a></small>':'')+'</div></div>').join('')+'</section></aside></section>'+
  '<section class="page-shell">'+sectionHead('Toutes les compétitions','Un accès direct aux rubriques majeures','?view=live','Résultats & classements')+renderCompetitionCards()+'</section>'+
  '<section class="page-shell">'+sectionHead('Décryptages & grands formats','Du jeu, des histoires et des analyses')+'<div class="card-grid">'+ARTICLES.slice(2,5).map(card).join('')+'</div></section>'+
@@ -255,22 +269,33 @@ function searchArticles(value){
   return terms.every(term=>normalized.includes(term));
  });
 }
+function navigateToSearch(value){
+ const q=String(value||'').trim();
+ const input=$('#global-search-input')||$('#page-search-input');
+ if(!q){if(input)input.focus();return false}
+ const target=new URL(location.href);
+ target.search='';
+ target.searchParams.set('view','search');
+ target.searchParams.set('q',q);
+ location.assign(target.pathname+target.search+target.hash);
+ return true;
+}
 function renderGlobalSearchSuggestions(){
  const input=$('#global-search-input'),container=$('#global-search-suggestions');
  if(!input||!container)return;
  const value=input.value.trim();
- if(!value){
-  container.innerHTML='<p class="search-suggestions-empty">Commence à saisir pour trouver un article de démonstration.</p>';
+ const found=value?searchArticles(value):ARTICLES.slice(0,3);
+ const normalized=value?escText(value):'';
+ const matches=value?currentMatches().filter(m=>escText([m.home,m.away,m.competition,m.round].join(' ')).includes(normalized)).slice(0,3):[];
+ if(value&&!found.length&&!matches.length){
+  container.innerHTML='<p class="search-suggestions-empty">Aucun résultat instantané. Appuie sur Entrée pour lancer une recherche complète.</p>';
   applySiteLanguage();
   return;
  }
- const found=searchArticles(value);
- if(!found.length){
-  container.innerHTML='<p class="search-suggestions-empty">Aucun article de démonstration ne correspond à ta recherche.</p>';
-  applySiteLanguage();
-  return;
- }
- container.innerHTML='<p class="search-suggestions-heading">'+found.length+' article(s) trouvé(s)</p><div class="search-suggestion-list">'+found.slice(0,6).map(article=>'<a class="search-suggestion" href="'+articleHref(article)+'"><span class="search-suggestion-category">'+esc(article.category)+' · '+esc(article.type)+'</span><strong>'+esc(article.title)+'</strong><span>'+esc(article.excerpt)+'</span></a>').join('')+'</div>'+(found.length>6?'<p class="search-suggestions-more">Affiche les résultats complets avec Entrée.</p>':'');
+ const articleHeading=value?'Articles':'Suggestions à découvrir';
+ const articleMarkup=found.length?'<p class="search-suggestions-heading">'+articleHeading+'</p><div class="search-suggestion-list">'+found.slice(0,5).map(article=>'<a class="search-suggestion" href="'+articleHref(article)+'"><span class="search-suggestion-category">'+esc(article.category)+' · '+esc(article.type)+'</span><strong>'+esc(article.title)+'</strong><span>'+esc(article.excerpt)+'</span></a>').join('')+'</div>':'';
+ const matchMarkup=matches.length?'<p class="search-suggestions-heading">Résultats de matchs</p><div class="search-suggestion-list search-suggestion-matches">'+matches.map(m=>'<a class="search-suggestion" href="?view=search&q='+encodeURIComponent(value)+'"><span class="search-suggestion-category">'+esc(m.competition||'Rugby')+' · '+esc(m.kickoff?formatDate(m.kickoff,{dateStyle:'medium'}):'')+'</span><strong>'+esc(m.home)+' '+esc(m.homeScore)+' – '+esc(m.awayScore)+' '+esc(m.away)+'</strong><span>'+esc(m.round||'Rencontre terminée')+'</span></a>').join('')+'</div>':'';
+ container.innerHTML=articleMarkup+matchMarkup+(value?'<p class="search-suggestions-more">Entrée ou « Rechercher » pour afficher tous les résultats.</p>':'');
  applySiteLanguage();
 }
 function renderSearch(){
@@ -287,7 +312,7 @@ function renderSearch(){
  (clubs.length?sectionHead('Clubs','Fiches disponibles')+'<div class="directory-grid">'+clubs.map(x=>'<article class="directory-card"><span class="kicker">'+esc(x.competition||'Club')+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.description||'')+'</p><a class="text-link" href="?view=directory&kind=clubs&q='+encodeURIComponent(x.name)+'">Voir la fiche ↗</a></article>').join('')+'</div>':'')+
  (players.length?sectionHead('Joueurs','Fiches disponibles')+'<div class="directory-grid">'+players.map(x=>'<article class="directory-card"><span class="kicker">'+esc(x.position||'Joueur')+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(x.description||'')+'</p><a class="text-link" href="?view=directory&kind=players&q='+encodeURIComponent(x.name)+'">Voir la fiche ↗</a></article>').join('')+'</div>':'')+
  (matches.length?sectionHead('Rencontres','Calendriers et résultats')+'<div class="score-grid">'+matches.map(renderScoreCard).join('')+'</div>':'');
- main.innerHTML=pageIntro('Recherche',q?(currentLang==='en'?'Results for “'+q+'”':'Résultats pour « '+q+' »'):'Recherche dans les articles, les compétitions, les clubs, les joueurs et les rencontres.')+'<section class="page-shell"><div class="wrap"><form class="searchform search-page-form" id="page-search"><label class="sr-only" for="page-search-input">Mots-clés</label><input type="search" id="page-search-input" name="q" value="'+esc(q)+'" placeholder="Club, joueur, compétition, sujet…"><button type="submit">Rechercher ↗</button></form><p class="results-count">'+(q?total+' résultat(s) dans le média.':'Saisis un terme pour lancer une recherche.')+'</p>'+(q?(total?results:emptyState('Aucun résultat','Essaie avec un autre mot-clé ou explore les rubriques.')):renderCompetitionCards())+'</div></section>';
+ main.innerHTML=pageIntro('Recherche',q?(currentLang==='en'?'Results for “'+q+'”':'Résultats pour « '+q+' »'):'Recherche dans les articles, les compétitions, les clubs, les joueurs et les rencontres.')+'<section class="page-shell"><div class="wrap"><form class="searchform search-page-form" id="page-search" action="?view=search" method="get"><label class="sr-only" for="page-search-input">Mots-clés</label><input type="search" id="page-search-input" name="q" value="'+esc(q)+'" placeholder="Club, joueur, compétition, sujet…"><button type="submit">Rechercher ↗</button></form><p class="results-count">'+(q?total+' résultat(s) dans le média.':'Saisis un terme pour lancer une recherche.')+'</p>'+(q?(total?results:emptyState('Aucun résultat','Essaie avec un autre mot-clé ou explore les rubriques.')):renderCompetitionCards())+'</div></section>';
 }
 function renderContact(){
  document.title='Contact — RugbyXVNews';
@@ -607,8 +632,8 @@ function initEvents(){
  const newsCategory=$('#news-category');if(newsCategory)newsCategory.addEventListener('change',applyNewsFilters);
  const newsType=$('#news-type');if(newsType)newsType.addEventListener('change',applyNewsFilters);
  const directoryFilter=$('#directory-filter');if(directoryFilter)directoryFilter.addEventListener('input',applyDirectoryFilter);
- const searchForm=$('#page-search');if(searchForm)searchForm.addEventListener('submit',e=>{e.preventDefault();const q=$('#page-search-input').value.trim();location.href='?view=search&q='+encodeURIComponent(q)});
- const globalSearch=$('#global-search');if(globalSearch)globalSearch.addEventListener('submit',e=>{e.preventDefault();const q=$('#global-search-input').value.trim();if(q)location.href='?view=search&q='+encodeURIComponent(q)});
+ const searchForm=$('#page-search');if(searchForm)searchForm.addEventListener('submit',e=>{e.preventDefault();navigateToSearch($('#page-search-input')?.value)});
+ const globalSearch=$('#global-search');if(globalSearch)globalSearch.addEventListener('submit',e=>{e.preventDefault();navigateToSearch($('#global-search-input')?.value)});
  const globalSearchInput=$('#global-search-input');if(globalSearchInput)globalSearchInput.addEventListener('input',renderGlobalSearchSuggestions);
  const dialog=$('#search-dialog');
  $$('[data-open-search]').forEach(b=>b.addEventListener('click',()=>{if(dialog&&typeof dialog.showModal==='function'){dialog.showModal();renderGlobalSearchSuggestions();setTimeout(()=>$('#global-search-input').focus(),20)}else location.href='?view=search'}));
