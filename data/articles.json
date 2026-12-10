@@ -32,7 +32,14 @@
         "Analyse",
         "Tactique"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stade_toulousain_vs_Castres_olympique_-_2012-08-18_-_40.jpg?width=1280",
+      "imageAlt": "Action de jeu entre le Stade toulousain et Castres lors d'un match de Top 14.",
+      "imageCaption": "Stade toulousain – Castres olympique, rencontre du Top 14 2012-2013.",
+      "imageCredit": "PierreSelim",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Stade_toulousain_vs_Castres_olympique_-_2012-08-18_-_40.jpg",
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "pro-d2-identites-jeu",
@@ -60,7 +67,14 @@
         "Pro D2",
         "Décryptage"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vannes-Grenoble_2025_001.jpg?width=1280",
+      "imageAlt": "Match de Pro D2 entre le RC Vannes et le FC Grenoble au Roazhon Park.",
+      "imageCaption": "Le RC Vannes et le FC Grenoble lors d'un match de Pro D2 en novembre 2025.",
+      "imageCredit": "MFonzatti",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Vannes-Grenoble_2025_001.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "id": "nationale-projets-clubs",
@@ -88,7 +102,14 @@
         "Nationale",
         "Clubs"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_union_scrummage.jpg?width=1280",
+      "imageAlt": "Les avants des deux équipes s'affrontent en mêlée.",
+      "imageCaption": "La conquête en mêlée, un secteur structurant du rugby.",
+      "imageCredit": "Iulianu",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Rugby_union_scrummage.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "international-styles-jeu",
@@ -116,7 +137,14 @@
         "International",
         "Sélections"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2012-11-17_ITA-NZL_Haka.jpg?width=1280",
+      "imageAlt": "Le haka des All Blacks avant une rencontre internationale face à l'Italie.",
+      "imageCaption": "Le haka avant le test-match Italie – Nouvelle-Zélande de novembre 2012.",
+      "imageCredit": "Blackcat",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:2012-11-17_ITA-NZL_Haka.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "transferts-construire-effectif",
@@ -144,7 +172,14 @@
         "Transferts",
         "Dossier"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_touche_ST_22_july.jpeg?width=1280",
+      "imageAlt": "Séance d'entraînement du Stade toulousain autour du jeu au toucher.",
+      "imageCaption": "Le travail collectif et les automatismes se construisent aussi à l'entraînement.",
+      "imageCredit": "Léna",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Rugby_touche_ST_22_july.jpeg",
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "formation-parcours-joueurs",
@@ -172,7 +207,14 @@
         "Formation",
         "Joueurs"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rugby_sport_in_the_young_generation9.jpg?width=1280",
+      "imageAlt": "Jeunes joueurs découvrant et pratiquant le rugby.",
+      "imageCaption": "La pratique chez les jeunes, première étape d'un parcours de formation.",
+      "imageCredit": "Samson Ssemakadde",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Rugby_sport_in_the_young_generation9.jpg",
+      "imageLicense": "CC0 1.0",
+      "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "arbitrage-regles-comprendre",
@@ -200,7 +242,14 @@
         "Arbitrage",
         "Règles"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonathan_I._Kaplan_ZAF_rugby_union_referee.jpg?width=1280",
+      "imageAlt": "L'arbitre sud-africain Jonathan Kaplan pendant un match international.",
+      "imageCaption": "L'arbitre accompagne le jeu et veille à l'application des règles.",
+      "imageCredit": "Blackcat",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Jonathan_I._Kaplan_ZAF_rugby_union_referee.jpg",
+      "imageLicense": "CC BY 2.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
       "id": "rugby-feminin-progression",
@@ -228,7 +277,14 @@
         "Rugby féminin",
         "Développement"
       ],
-      "demo": true
+      "demo": true,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2025_WRWC_FRA_v_ZAF_cropped.jpg?width=1280",
+      "imageAlt": "France face à l'Afrique du Sud lors de la Coupe du monde féminine de rugby 2025.",
+      "imageCaption": "France – Afrique du Sud lors de la Coupe du monde féminine 2025.",
+      "imageCredit": "Bearas (recadrage : Blackcat)",
+      "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:2025_WRWC_FRA_v_ZAF_cropped.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ]
 }
