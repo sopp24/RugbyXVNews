@@ -322,7 +322,7 @@
       "sourceUrl": "https://www.rte.ie/sport/results/rugby/world-rugby-nations-championship/27310/results/",
       "matches": [
         {
-          "home": "South Africa",
+          "home": "Afrique du Sud",
           "away": "France",
           "homeScore": 34,
           "awayScore": 40,
@@ -332,8 +332,8 @@
           "homeOrder": 3
         },
         {
-          "home": "Scotland",
-          "away": "Argentina",
+          "home": "Écosse",
+          "away": "Argentine",
           "homeScore": 26,
           "awayScore": 34,
           "kickoff": "2026-11-29",
@@ -342,41 +342,41 @@
           "homeOrder": 2
         },
         {
-          "home": "England",
-          "away": "New Zealand",
+          "home": "Angleterre",
+          "away": "Nouvelle-Zélande",
           "homeScore": 8,
           "awayScore": 26,
           "kickoff": "2026-11-28",
           "status": "finished",
-          "round": "Finals Weekend · Nations Championship",
+          "round": "Week-end des finales · Nations Championship",
           "homeOrder": 1
         },
         {
-          "home": "Wales",
-          "away": "Japan",
+          "home": "Pays de Galles",
+          "away": "Japon",
           "homeScore": 40,
           "awayScore": 10,
           "kickoff": "2026-11-28",
           "status": "finished",
-          "round": "Finals Weekend · Nations Championship"
+          "round": "Week-end des finales · Nations Championship"
         },
         {
-          "home": "Ireland",
-          "away": "Australia",
+          "home": "Irlande",
+          "away": "Australie",
           "homeScore": 38,
           "awayScore": 14,
           "kickoff": "2026-11-27",
           "status": "finished",
-          "round": "Finals Weekend · Nations Championship"
+          "round": "Week-end des finales · Nations Championship"
         },
         {
-          "home": "Fiji",
-          "away": "Italy",
+          "home": "Fidji",
+          "away": "Italie",
           "homeScore": 21,
           "awayScore": 23,
           "kickoff": "2026-11-27",
           "status": "finished",
-          "round": "Finals Weekend · Nations Championship"
+          "round": "Week-end des finales · Nations Championship"
         }
       ],
       "standings": [],
