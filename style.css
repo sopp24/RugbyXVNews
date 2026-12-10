@@ -78,6 +78,7 @@ p{margin-bottom:1em}
 .mastin{min-height:91px;display:flex;align-items:center;gap:clamp(10px,1.8vw,22px)}
 .brand{display:inline-flex;flex-direction:column;gap:3px;min-width:0}
 .brand-signature{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand-logo{display:block;flex:0 0 auto;width:48px;height:48px;object-fit:contain}
 .brand-rugby,.brand-news{font-size:clamp(20px,2.3vw,29px);font-weight:600;line-height:1;letter-spacing:.02em}
 .brand-news{font-style:italic;font-weight:900}
 .brand-monogram{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 3px;background:var(--rxn-violet);color:#fff;font-size:20px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.11em;transform:skew(-8deg)}
@@ -115,7 +116,6 @@ p{margin-bottom:1em}
 .menu svg{width:20px;height:20px}
 .ticker{background:#1d1d1d;border-bottom:1px solid #383838}
 .ticker .wrap{min-height:38px;display:flex;align-items:center;gap:14px;overflow:hidden}
-.ticker b{flex:0 0 auto;background:var(--rxn-violet);padding:6px 10px;color:#fff;font-size:10px;font-weight:900;letter-spacing:.1em}
 .tickerflow{display:flex;gap:25px;align-items:center;overflow:auto;white-space:nowrap;scrollbar-width:none;color:#ddd;font-size:10px;font-weight:700}
 .tickerflow::-webkit-scrollbar{display:none}
 .tickerflow a:hover{color:var(--rxn-violet-light)}
@@ -710,6 +710,7 @@ body[data-theme=light] :focus-visible{outline-color:var(--rxn-violet)}
  .topline .wrap>span{font-size:9px}
  .toplinks{gap:10px}
  .toplinks a:not(:last-child){display:none}
+ .brand-logo{width:36px;height:36px}
  .brand-rugby,.brand-news{font-size:21px}
  .brand-monogram{min-width:28px;height:29px;font-size:17px}
  .mastin{min-height:67px;gap:9px}
@@ -789,6 +790,7 @@ body[data-theme=light] :focus-visible{outline-color:var(--rxn-violet)}
  .brand-rugby,.brand-news{font-size:18px}
  .brand-monogram{min-width:25px;height:26px;font-size:15px}
  .mastin{gap:7px}
+ .brand-logo{width:30px;height:30px}
  .brand-signature{gap:5px}
  .brand-rugby,.brand-news{font-size:16px}
  .brand-monogram{min-width:23px;height:24px;font-size:14px}
