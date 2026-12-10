@@ -1633,3 +1633,32 @@ body[data-theme=light] .widget-line-copy small{color:var(--muted)}
  .latest-result-scoreline{gap:6px}
  .latest-result-scoreline>span{font-size:11px}
 }
+
+
+/* Phase 3 audit fixes: lead highlight specificity and mobile table access. */
+.hero-primary .hero-copy h1.headline mark.highlight-yellow{
+ background-color:#FFF000;
+ color:#111111;
+}
+@media(max-width:600px){
+ .table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+ }
+ .standings{
+  width:100%;
+  min-width:560px;
+  table-layout:auto;
+ }
+ .standings th,.standings td{white-space:nowrap}
+ .standings td.club-name{min-width:170px;white-space:normal}
+ .table-wrap:focus-visible{
+  outline:2px solid var(--ui-focus);
+  outline-offset:3px;
+ }
+}
