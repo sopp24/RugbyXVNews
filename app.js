@@ -125,7 +125,7 @@ function renderStandings(c){
  if(!rows.length)return emptyState('Classement en attente','Le tableau sera publié dès que les données officielles de la compétition seront disponibles.');
  
  const body=rows.map((r,i)=>'<tr><td>'+esc(r.position||i+1)+'</td><td class="club-name">'+esc(r.club||r.name||'Club')+'</td><td>'+esc(r.played??'—')+'</td><td>'+esc(r.wins??'—')+'</td><td>'+esc(r.draws??'—')+'</td><td>'+esc(r.losses??'—')+'</td><td>'+esc(r.points??'—')+'</td></tr>').join('');
- return '<div class="table-wrap"><table class="standings"><thead><tr><th>#</th><th>Club</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Pts</th></tr></thead><tbody>'+body+'</tbody></table></div><p class="standings-note">'+esc(freshness(c.updatedAt||SPORTS.updatedAt))+(safeHttpUrl(c.sourceUrl)?' · <a href="'+esc(safeHttpUrl(c.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Source des données ↗</a>':'')+'</p>';
+ return '<div class="table-wrap" tabindex="0" role="region" aria-label="Tableau de données, défilement horizontal possible"><table class="standings"><thead><tr><th>#</th><th>Club</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Pts</th></tr></thead><tbody>'+body+'</tbody></table></div><p class="standings-note">'+esc(freshness(c.updatedAt||SPORTS.updatedAt))+(safeHttpUrl(c.sourceUrl)?' · <a href="'+esc(safeHttpUrl(c.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Source des données ↗</a>':'')+'</p>';
 }
 function renderFixtures(c){
  const matches=Array.isArray(c&&c.matches)?c.matches:[];
