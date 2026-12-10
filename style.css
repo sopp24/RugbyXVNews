@@ -7,7 +7,7 @@
   --rxn-violet-deep:#4326C4;
   --rxn-violet-light:#8A70FF;
   --rxn-black:#111111;
-  --rxn-surface:#1D1D1D;
+  --rxn-surface:#090909;
   --rxn-grey-bar:#3C3C3C;
   --rxn-white:#FFFFFF;
   --rxn-heart:#E5405A;
@@ -1480,3 +1480,32 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   body{padding-top:env(safe-area-inset-top)}
   html{scroll-padding-top:calc(92px + env(safe-area-inset-top))}
 }
+
+/* Encadrés : contraste renforcé selon le thème */
+:root{
+ --ui-panel:#090909;
+ --ui-panel-raised:#141414;
+}
+body[data-theme=light]{
+ --rxn-surface:#FFFFFF;
+ --ui-panel:#FFFFFF;
+ --ui-panel-raised:#F5F4FA;
+}
+.ticker,
+.notice,
+.searchform,
+.score-card,
+.empty-state,
+.standings,
+.article-body blockquote,
+.article-sources,
+.editorialnote,
+.gallery-dialog,
+.search-dialog{
+ background:var(--ui-panel);
+}
+.standings td{background:var(--ui-panel)}
+.standings tr:nth-child(even) td{background:var(--ui-panel-raised)}
+body[data-theme=light] .standings tr:nth-child(even) td{background:var(--ui-panel-raised)}
+body[data-theme=dark] .comp-card:after{border-color:#171717}
+
